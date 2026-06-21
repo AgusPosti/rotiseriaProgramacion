@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Proyecto_Roticeria.repositories;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Net.Http.Headers;
@@ -13,10 +14,13 @@ namespace Proyecto_Roticeria.controllers
     public class EmpleadoController
     {
         private List<Empleado> empleados;
+        private IRepository<Empleado> repositorio;
 
         public EmpleadoController()
         {
-            empleados = new List<Empleado>();
+            //empleados = new List<Empleado>();
+            repositorio = new EmpleadoJsonRepository();
+            empleados = repositorio.LeerTodos();
         }
 
         //datos de un cajero
@@ -35,6 +39,7 @@ namespace Proyecto_Roticeria.controllers
             Cajero cajero = new Cajero(nombre, apellido, dni, "Cajero", fechaIngreso, turno, salario);
 
             empleados.Add(cajero);
+            repositorio.GuardarTodos(empleados);
             return true;
         }
 
@@ -59,6 +64,7 @@ namespace Proyecto_Roticeria.controllers
             Cocinero cocinero = new Cocinero(nombre, apellido, dni, "Cocinero", fechaIngreso, turno, salario, especialidad);
 
             empleados.Add(cocinero);
+            repositorio.GuardarTodos(empleados);
             return true;
         }
 
@@ -83,6 +89,7 @@ namespace Proyecto_Roticeria.controllers
             Repartidor repartidor = new Repartidor(nombre, apellido, dni, "Repartidor", fechaIngreso, turno, salario, vehiculo);
 
             empleados.Add(repartidor);
+            repositorio.GuardarTodos(empleados);
             return true;
 
         }
@@ -108,6 +115,7 @@ namespace Proyecto_Roticeria.controllers
             Limpieza limpieza = new Limpieza(nombre, apellido, dni, "Limpieza", fechaIngreso, turno, salario, sector);
 
             empleados.Add(limpieza);
+            repositorio.GuardarTodos(empleados);
             return true;
         }
 
@@ -138,6 +146,7 @@ namespace Proyecto_Roticeria.controllers
             }
 
             empleados.Remove(empleadoEncontrado);
+            repositorio.GuardarTodos(empleados);
             return true;
         }
 

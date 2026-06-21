@@ -5,3 +5,6 @@ D:\Facu\Segundo Año T.D.S\Programación II\Tp programacion\Proyecto-Prograacion
 D:\Facu\Segundo Año T.D.S\Programación II\Tp programacion\Proyecto-Prograacion---Rotiseria\obj\Debug\Proyecto Roticeria.csproj.CoreCompileInputs.cache
 D:\Facu\Segundo Año T.D.S\Programación II\Tp programacion\Proyecto-Prograacion---Rotiseria\obj\Debug\Proyecto Roticeria.exe
 D:\Facu\Segundo Año T.D.S\Programación II\Tp programacion\Proyecto-Prograacion---Rotiseria\obj\Debug\Proyecto Roticeria.pdb
+D:\Facu\Segundo Año T.D.S\Programación II\Tp programacion\Proyecto-Prograacion---Rotiseria\bin\Debug\Newtonsoft.Json.dll
+D:\Facu\Segundo Año T.D.S\Programación II\Tp programacion\Proyecto-Prograacion---Rotiseria\bin\Debug\Newtonsoft.Json.xml
+D:\Facu\Segundo Año T.D.S\Programación II\Tp programacion\Proyecto-Prograacion---Rotiseria\obj\Debug\Proyecto.20022819.Up2Date

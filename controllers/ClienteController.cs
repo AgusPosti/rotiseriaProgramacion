@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Proyecto_Roticeria.repositories;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
@@ -10,10 +11,13 @@ namespace Proyecto_Roticeria.controllers
     public class ClienteController
     {
         private List<Cliente> clientes;
+        private IRepository<Cliente> repositorio;
 
         public ClienteController()
         {
-            clientes = new List<Cliente>();
+            //clientes = new List<Cliente>();
+            repositorio = new ClienteJsonRepository();
+            clientes = repositorio.LeerTodos();
         }
 
         public bool AgregarCliente(string nombre, string apellido, int dni, string direccion, int telefono)
@@ -31,6 +35,7 @@ namespace Proyecto_Roticeria.controllers
             Cliente cliente = new Cliente(nombre, apellido, dni, direccion, telefono);
 
             clientes.Add(cliente);
+            repositorio.GuardarTodos(clientes);
             return true;
         }
 
@@ -62,6 +67,7 @@ namespace Proyecto_Roticeria.controllers
             }
 
             clientes.Remove(clienteEncontrado);
+            repositorio.GuardarTodos(clientes);
             return true;
         }
 

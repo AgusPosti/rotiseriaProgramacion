@@ -1,4 +1,5 @@
 ﻿using System;
+using Proyecto_Roticeria.repositories;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -9,10 +10,13 @@ namespace Proyecto_Roticeria.controllers
     public class ProductoController
     {
         private List<Producto> productos;
+        private IRepository<Producto> repositorio;
 
         public ProductoController()
         {
-            productos = new List<Producto>();
+            //productos = new List<Producto>();
+            repositorio = new ProductoJsonRepository();
+            productos = repositorio.LeerTodos();
         }
 
         public bool AgregarProducto(string nombre, double precio)
@@ -35,6 +39,7 @@ namespace Proyecto_Roticeria.controllers
             }
 
             productos.Add(producto);
+            repositorio.GuardarTodos(productos);
             return true;
         }
 
@@ -81,6 +86,7 @@ namespace Proyecto_Roticeria.controllers
             }
 
             productos.Remove(productoEncontrado);
+            repositorio.GuardarTodos(productos);
             return true;
         }
 
@@ -99,6 +105,7 @@ namespace Proyecto_Roticeria.controllers
             }
 
             producto.AplicarDescuento(porcentaje);
+            repositorio.GuardarTodos(productos);
             return true;
         }
 
@@ -117,6 +124,7 @@ namespace Proyecto_Roticeria.controllers
             }
 
             producto.AumentarPrecio(porcentaje);
+            repositorio.GuardarTodos(productos);
             return true;
         }
 

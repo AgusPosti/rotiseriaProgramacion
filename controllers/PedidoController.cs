@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Proyecto_Roticeria.repositories;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -9,10 +10,13 @@ namespace Proyecto_Roticeria.controllers
     public class PedidoController
     {
         private List<Pedido> pedidos;
+        private IRepository<Pedido> repositorio;
 
         public PedidoController()
         {
-            pedidos = new List<Pedido>();
+            //pedidos = new List<Pedido>();
+            repositorio = new PedidoJsonRepository();
+            pedidos = repositorio.LeerTodos();
         }
             
         public bool CrearPedido(string cliente, string despacho)
@@ -25,6 +29,7 @@ namespace Proyecto_Roticeria.controllers
             Pedido pedido = new Pedido(cliente, despacho);
             
             pedidos.Add(pedido);
+            repositorio.GuardarTodos(pedidos);
             return true;
         }
 
@@ -63,6 +68,7 @@ namespace Proyecto_Roticeria.controllers
             }
 
             pedido.AgregarProducto(producto);
+            repositorio.GuardarTodos(pedidos);
             return true;
         }
 
@@ -80,7 +86,14 @@ namespace Proyecto_Roticeria.controllers
                 return false;
             }
 
-            return pedido.EliminarProducto(producto);
+            bool eliminado = pedido.EliminarProducto(producto);
+            
+            if (eliminado)
+            {
+                repositorio.GuardarTodos(pedidos);
+            }
+
+            return eliminado;
         }
 
         public double CalcularTotalPedido(int numeroPedido)
@@ -110,6 +123,7 @@ namespace Proyecto_Roticeria.controllers
             }
 
             pedido.ActualizarDespacho(nuevoEstado);
+            repositorio.GuardarTodos(pedidos);
             return true;
         }
 
@@ -135,6 +149,7 @@ namespace Proyecto_Roticeria.controllers
             }
 
             pedidos.Remove(pedido);
+            repositorio.GuardarTodos(pedidos);
             return true;
         }
 

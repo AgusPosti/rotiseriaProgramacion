@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Proyecto_Roticeria.repositories;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -9,10 +10,13 @@ namespace Proyecto_Roticeria.controllers
     public class DespachoController
     {
         private List<Despacho> despachos;
+        private IRepository<Despacho> repositorio;
 
         public DespachoController()
         {
-            despachos = new List<Despacho>();
+            //despachos = new List<Despacho>();
+            repositorio = new DespachoJsonRepository();
+            despachos = repositorio.LeerTodos();
         }
 
         public bool CrearDelivery(TimeSpan hora, double costo, string direccion)
@@ -30,6 +34,7 @@ namespace Proyecto_Roticeria.controllers
             Delivery delivery = new Delivery(hora, costo, direccion);
 
             despachos.Add(delivery);
+            repositorio.GuardarTodos(despachos);
             return true;
         }
 
@@ -48,6 +53,7 @@ namespace Proyecto_Roticeria.controllers
             Retiro retiro = new Retiro(hora, costo, TipoDespacho);
 
             despachos.Add(retiro);
+            repositorio.GuardarTodos(despachos);
             return true;
         }
 
@@ -76,6 +82,7 @@ namespace Proyecto_Roticeria.controllers
             }
 
             despachos.Remove(despacho);
+            repositorio.GuardarTodos(despachos);
             return true;
         }
 

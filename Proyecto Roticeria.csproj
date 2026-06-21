@@ -33,6 +33,9 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>packages\Newtonsoft.Json.13.0.4\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
     <Reference Include="System" />
     <Reference Include="System.Core" />
     <Reference Include="System.Xml.Linq" />
@@ -64,6 +67,12 @@
     <Compile Include="models\Proyecto.cs" />
     <Compile Include="models\Repartidor.cs" />
     <Compile Include="models\Retiro.cs" />
+    <Compile Include="repositories\ClienteJsonRepository.cs" />
+    <Compile Include="repositories\DespachoJsonRepository.cs" />
+    <Compile Include="repositories\EmpleadoJsonRepository.cs" />
+    <Compile Include="repositories\IRepository.cs" />
+    <Compile Include="repositories\PedidoJsonRepository.cs" />
+    <Compile Include="repositories\ProductoJsonRepository.cs" />
     <Compile Include="views\ClienteView.cs" />
     <Compile Include="views\DespachoView.cs" />
     <Compile Include="views\EmpleadoView.cs" />
@@ -74,6 +83,7 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />
+    <None Include="packages.config" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="obj\" />

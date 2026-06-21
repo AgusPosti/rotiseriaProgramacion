@@ -18,13 +18,13 @@ namespace Proyecto_Roticeria
             PedidoController pedidoController = new PedidoController();
             DespachoController despachoController = new DespachoController();
 
-            DatosIniciales.Cargar(
+            /*DatosIniciales.Cargar(
                 clienteController,
                 productoController,
                 empleadoController,
                 pedidoController,
                 despachoController
-            );
+            );*/
 
             MenuView menuView = new MenuView(
                 clienteController,
