@@ -32,7 +32,7 @@ namespace Proyecto_Roticeria.views
                 "2. Agregar producto a pedido",
                 "3. Eliminar producto de pedido",
                 "4. Listar pedidos",
-                "5. Buscar pedido por número",
+                "5. Buscar pedido por ID",
                 "6. Calcular total de pedido",
                 "7. Actualizar estado de despacho",
                 "8. Eliminar pedido",
@@ -61,7 +61,7 @@ namespace Proyecto_Roticeria.views
                         break;
 
                     case 5:
-                        BuscarPedidoPorNumero();
+                        BuscarPedidoPorId();
                         break;
 
                     case 6:
@@ -156,9 +156,9 @@ namespace Proyecto_Roticeria.views
         {
             EstilosConsola.MostrarEncabezado("AGREGAR PRODUCTO A PEDIDO");
 
-            int numeroPedido = LeerEntero("Ingrese número de pedido: ");
+            int idPedido = LeerEntero("Ingrese ID del pedido: ");
 
-            Pedido pedido = pedidoController.BuscarPedidoPorNumero(numeroPedido);
+            Pedido pedido = pedidoController.BuscarPedidoPorId(idPedido);
 
             if (pedido == null)
             {
@@ -180,7 +180,7 @@ namespace Proyecto_Roticeria.views
                 return;
             }
 
-            bool agregado = pedidoController.AgregarProductoAPedido(numeroPedido, producto);
+            bool agregado = pedidoController.AgregarProductoAPedido(idPedido, producto);
 
             if (agregado)
             {
@@ -196,9 +196,9 @@ namespace Proyecto_Roticeria.views
         {
             EstilosConsola.MostrarEncabezado("ELIMINAR PRODUCTO DE PEDIDO");
 
-            int numeroPedido = LeerEntero("Ingrese número de pedido: ");
+            int idPedido = LeerEntero("Ingrese ID del pedido: ");
 
-            Pedido pedido = pedidoController.BuscarPedidoPorNumero(numeroPedido);
+            Pedido pedido = pedidoController.BuscarPedidoPorId(idPedido);
 
             if (pedido == null)
             {
@@ -219,7 +219,7 @@ namespace Proyecto_Roticeria.views
                 return;
             }
 
-            bool eliminado = pedidoController.EliminarProductoDelPedido(numeroPedido, producto);
+            bool eliminado = pedidoController.EliminarProductoDelPedido(idPedido, producto);
 
             if (eliminado)
             {
@@ -243,21 +243,21 @@ namespace Proyecto_Roticeria.views
                 return;
             }
 
-            for (int i = 0; i < pedidos.Count; i++)
+            foreach (Pedido pedido in pedidos)
             {
-                MostrarDatosPedido(pedidos[i], i + 1);
+                MostrarDatosPedido(pedido);
             }
 
             EstilosConsola.Pausar();
         }
 
-        private void BuscarPedidoPorNumero()
+        private void BuscarPedidoPorId()
         {
-            EstilosConsola.MostrarEncabezado("BUSCAR PEDIDO POR NÚMERO");
+            EstilosConsola.MostrarEncabezado("BUSCAR PEDIDO POR ID");
 
-            int numeroPedido = LeerEntero("Ingrese número de pedido: ");
+            int idPedido = LeerEntero("Ingrese ID del pedido: ");
 
-            Pedido pedido = pedidoController.BuscarPedidoPorNumero(numeroPedido);
+            Pedido pedido = pedidoController.BuscarPedidoPorId(idPedido);
 
             if (pedido == null)
             {
@@ -265,16 +265,18 @@ namespace Proyecto_Roticeria.views
                 return;
             }
 
-            MostrarDatosPedido(pedido, numeroPedido);
+            MostrarDatosPedido(pedido);
+
+            EstilosConsola.Pausar();
         }
 
         private void CalcularTotalPedido()
         {
             Console.WriteLine("===== CALCULAR TOTAL DE PEDIDO =====");
 
-            int numeroPedido = LeerEntero("Ingrese número de pedido: ");
+            int idPedido = LeerEntero("Ingrese ID del pedido: ");
 
-            Pedido pedido = pedidoController.BuscarPedidoPorNumero(numeroPedido);
+            Pedido pedido = pedidoController.BuscarPedidoPorId(idPedido);
 
             if (pedido == null)
             {
@@ -282,10 +284,10 @@ namespace Proyecto_Roticeria.views
                 return;
             }
 
-            double total = pedidoController.CalcularTotalPedido(numeroPedido);
+            double total = pedidoController.CalcularTotalPedido(idPedido);
 
             Console.ForegroundColor = ConsoleColor.Green;
-            Console.WriteLine($"Total del pedido N° {numeroPedido}: ${total}");
+            Console.WriteLine($"Total del pedido ID {idPedido}: ${total}");
             Console.ResetColor();
 
             EstilosConsola.Pausar();
@@ -295,9 +297,9 @@ namespace Proyecto_Roticeria.views
         {
             EstilosConsola.MostrarEncabezado("ACTUALIZAR ESTADO DE DESPACHO");
 
-            int numeroPedido = LeerEntero("Ingrese número de pedido: ");
+            int idPedido = LeerEntero("Ingrese ID del pedido: ");
 
-            Pedido pedido = pedidoController.BuscarPedidoPorNumero(numeroPedido);
+            Pedido pedido = pedidoController.BuscarPedidoPorId(idPedido);
 
             if (pedido == null)
             {
@@ -338,7 +340,7 @@ namespace Proyecto_Roticeria.views
                     return;
             }
 
-            bool actualizado = pedidoController.ActualizarDespachoPedido(numeroPedido, nuevoEstado);
+            bool actualizado = pedidoController.ActualizarDespachoPedido(idPedido, nuevoEstado);
 
             if (actualizado)
             {
@@ -354,9 +356,9 @@ namespace Proyecto_Roticeria.views
         {
             EstilosConsola.MostrarEncabezado("ELIMINAR PEDIDO");
 
-            int numeroPedido = LeerEntero("Ingrese número de pedido a eliminar: ");
+            int idPedido = LeerEntero("Ingrese ID del pedido a eliminar: ");
 
-            bool eliminado = pedidoController.EliminarPedido(numeroPedido);
+            bool eliminado = pedidoController.EliminarPedido(idPedido);
 
             if (eliminado)
             {
@@ -381,13 +383,13 @@ namespace Proyecto_Roticeria.views
             EstilosConsola.Pausar();
         }
 
-        private void MostrarDatosPedido(Pedido pedido, int numeroPedido)
+        private void MostrarDatosPedido(Pedido pedido)
         {
             Console.ForegroundColor = ConsoleColor.Cyan;
             Console.WriteLine("------------------------------");
             Console.ResetColor();
 
-            Console.WriteLine($"Pedido N°: {numeroPedido}");
+            Console.WriteLine($"ID del pedido: {pedido.Id}");
             Console.WriteLine($"Cliente: {pedido.Cliente}");
             Console.WriteLine($"Despacho: {pedido.Despacho}");
             Console.WriteLine($"Total: ${pedido.CalcularTotal()}");

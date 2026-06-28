@@ -58,6 +58,7 @@
     <Compile Include="models\Delivery.cs" />
     <Compile Include="models\Despacho.cs" />
     <Compile Include="models\Empleado.cs" />
+    <Compile Include="models\IEntidad.cs" />
     <Compile Include="models\Limpieza.cs" />
     <Compile Include="models\Pedido.cs" />
     <Compile Include="models\Persona.cs" />
@@ -67,12 +68,8 @@
     <Compile Include="models\Proyecto.cs" />
     <Compile Include="models\Repartidor.cs" />
     <Compile Include="models\Retiro.cs" />
-    <Compile Include="repositories\ClienteJsonRepository.cs" />
-    <Compile Include="repositories\DespachoJsonRepository.cs" />
-    <Compile Include="repositories\EmpleadoJsonRepository.cs" />
     <Compile Include="repositories\IRepository.cs" />
-    <Compile Include="repositories\PedidoJsonRepository.cs" />
-    <Compile Include="repositories\ProductoJsonRepository.cs" />
+    <Compile Include="repositories\JsonRepository.cs" />
     <Compile Include="views\ClienteView.cs" />
     <Compile Include="views\DespachoView.cs" />
     <Compile Include="views\EmpleadoView.cs" />

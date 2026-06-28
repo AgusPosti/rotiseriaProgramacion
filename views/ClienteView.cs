@@ -119,8 +119,8 @@ namespace Proyecto_Roticeria.views
             {
                 MostrarDatosCliente(cliente);
             }
-            Console.WriteLine("\nPresione una tecla para volver...");
-            Console.ReadKey();
+
+            EstilosConsola.Pausar();
         }
 
         private void BuscarClientePorDni()
@@ -138,8 +138,7 @@ namespace Proyecto_Roticeria.views
             else
             {
                 MostrarDatosCliente(cliente);
-                Console.WriteLine("\nPresione una tecla para volver...");
-                Console.ReadKey();
+                EstilosConsola.Pausar();
             }
         }
 
@@ -189,11 +188,13 @@ namespace Proyecto_Roticeria.views
             Console.ForegroundColor = ConsoleColor.Cyan;
             Console.WriteLine("------------------------------");
             Console.ResetColor();
+
+            Console.WriteLine($"ID: {cliente.Id}");
             Console.WriteLine(cliente.ToString());
+
             Console.ForegroundColor = ConsoleColor.Cyan;
             Console.WriteLine("------------------------------");
             Console.ResetColor();
-
         }
 
         private int LeerEntero(string mensaje)

@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Proyecto_Roticeria.models;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -6,8 +7,9 @@ using System.Threading.Tasks;
 
 namespace Proyecto_Roticeria
 {
-    public class Persona
+    public class Persona : IEntidad
     {
+        public int Id { get; set; }
         public string Nombre { get; private set; }
         public string Apellido { get; private set; }
         public int Dni { get; private set; }

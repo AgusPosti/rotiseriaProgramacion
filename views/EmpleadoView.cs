@@ -252,6 +252,7 @@ namespace Proyecto_Roticeria.views
             else
             {
                 MostrarDatosEmpleado(empleado);
+                EstilosConsola.Pausar();
             }
         }
 
@@ -315,6 +316,7 @@ namespace Proyecto_Roticeria.views
         private void MostrarDatosEmpleado(Empleado empleado)
         {
             Console.WriteLine("------------------------------");
+            Console.WriteLine($"ID: {empleado.Id}");
             Console.WriteLine(empleado.ToString());
             Console.WriteLine("------------------------------");
         }

@@ -309,6 +309,7 @@ namespace Proyecto_Roticeria.views
             Console.WriteLine("------------------------------");
             Console.ResetColor();
 
+            Console.WriteLine($"ID: {producto.Id}");
             Console.WriteLine(producto.ToString());
 
             Console.ForegroundColor = ConsoleColor.Cyan;

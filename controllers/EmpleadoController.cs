@@ -1,4 +1,5 @@
-﻿using Proyecto_Roticeria.repositories;
+﻿using Newtonsoft.Json;
+using Proyecto_Roticeria.repositories;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -18,8 +19,22 @@ namespace Proyecto_Roticeria.controllers
 
         public EmpleadoController()
         {
-            //empleados = new List<Empleado>();
-            repositorio = new EmpleadoJsonRepository();
+            JsonSerializerSettings configuracionEmpleados = new JsonSerializerSettings
+            {
+                Formatting = Formatting.Indented,
+                TypeNameHandling = TypeNameHandling.Auto
+            };
+
+            repositorio = new JsonRepository<Empleado>(
+                "datos/empleados.json",
+                configuracionEmpleados
+            );
+
+            empleados = repositorio.LeerTodos();
+        }
+
+        private void Recargar()
+        {
             empleados = repositorio.LeerTodos();
         }
 
@@ -38,8 +53,10 @@ namespace Proyecto_Roticeria.controllers
 
             Cajero cajero = new Cajero(nombre, apellido, dni, "Cajero", fechaIngreso, turno, salario);
 
-            empleados.Add(cajero);
-            repositorio.GuardarTodos(empleados);
+            //empleados.Add(cajero);
+            //repositorio.GuardarTodos(empleados);
+            repositorio.Agregar(cajero);
+            Recargar();
             return true;
         }
 
@@ -63,8 +80,10 @@ namespace Proyecto_Roticeria.controllers
 
             Cocinero cocinero = new Cocinero(nombre, apellido, dni, "Cocinero", fechaIngreso, turno, salario, especialidad);
 
-            empleados.Add(cocinero);
-            repositorio.GuardarTodos(empleados);
+            //empleados.Add(cocinero);
+            //repositorio.GuardarTodos(empleados);
+            repositorio.Agregar(cocinero);
+            Recargar();
             return true;
         }
 
@@ -88,8 +107,10 @@ namespace Proyecto_Roticeria.controllers
 
             Repartidor repartidor = new Repartidor(nombre, apellido, dni, "Repartidor", fechaIngreso, turno, salario, vehiculo);
 
-            empleados.Add(repartidor);
-            repositorio.GuardarTodos(empleados);
+            //empleados.Add(repartidor);
+            //repositorio.GuardarTodos(empleados);
+            repositorio.Agregar(repartidor);
+            Recargar();
             return true;
 
         }
@@ -114,8 +135,10 @@ namespace Proyecto_Roticeria.controllers
 
             Limpieza limpieza = new Limpieza(nombre, apellido, dni, "Limpieza", fechaIngreso, turno, salario, sector);
 
-            empleados.Add(limpieza);
-            repositorio.GuardarTodos(empleados);
+            //empleados.Add(limpieza);
+            //repositorio.GuardarTodos(empleados);
+            repositorio.Agregar(limpieza);
+            Recargar();
             return true;
         }
 
@@ -145,8 +168,10 @@ namespace Proyecto_Roticeria.controllers
                 return false;
             }
 
-            empleados.Remove(empleadoEncontrado);
-            repositorio.GuardarTodos(empleados);
+            //empleados.Remove(empleadoEncontrado);
+            //repositorio.GuardarTodos(empleados);
+            repositorio.Eliminar(empleadoEncontrado.Id);
+            Recargar();
             return true;
         }
 

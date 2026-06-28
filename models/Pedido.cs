@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Proyecto_Roticeria.models;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Security.Policy;
@@ -7,8 +8,9 @@ using System.Threading.Tasks;
 
 namespace Proyecto_Roticeria
 {
-    public class Pedido
+    public class Pedido : IEntidad
     {
+        public int Id { get; set; }
         public List<Producto> Productos { get; private set; }
         public string Cliente { get; private set; }
         public string Despacho { get; private set; }

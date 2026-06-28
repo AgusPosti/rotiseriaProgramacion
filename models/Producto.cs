@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Proyecto_Roticeria.models;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -6,8 +7,9 @@ using System.Threading.Tasks;
 
 namespace Proyecto_Roticeria
 {
-    public class Producto
+    public class Producto : IEntidad
     {
+        public int Id { get; set; }
         // Atributos privados
         private double _precio;
         private string _nombre;

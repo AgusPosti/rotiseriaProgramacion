@@ -16,7 +16,12 @@ namespace Proyecto_Roticeria.controllers
         public ClienteController()
         {
             //clientes = new List<Cliente>();
-            repositorio = new ClienteJsonRepository();
+            repositorio = new JsonRepository<Cliente>("datos/clientes.json");
+            clientes = repositorio.LeerTodos();
+        }
+
+        private void Recargar()
+        {
             clientes = repositorio.LeerTodos();
         }
 
@@ -34,8 +39,10 @@ namespace Proyecto_Roticeria.controllers
 
             Cliente cliente = new Cliente(nombre, apellido, dni, direccion, telefono);
 
-            clientes.Add(cliente);
-            repositorio.GuardarTodos(clientes);
+            //clientes.Add(cliente);
+            repositorio.Agregar(cliente);
+            Recargar();
+            //repositorio.GuardarTodos(clientes);
             return true;
         }
 
@@ -66,9 +73,11 @@ namespace Proyecto_Roticeria.controllers
                 return false;
             }
 
-            clientes.Remove(clienteEncontrado);
-            repositorio.GuardarTodos(clientes);
-            return true;
+            //clientes.Remove(clienteEncontrado);
+            //repositorio.GuardarTodos(clientes);
+            repositorio.Eliminar(clienteEncontrado.Id);
+            Recargar();
+            return true;    
         }
 
         public List<Cliente> BuscarCliente(string texto)

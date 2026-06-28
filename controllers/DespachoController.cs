@@ -1,4 +1,5 @@
-﻿using Proyecto_Roticeria.repositories;
+﻿using Newtonsoft.Json;
+using Proyecto_Roticeria.repositories;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -14,8 +15,22 @@ namespace Proyecto_Roticeria.controllers
 
         public DespachoController()
         {
-            //despachos = new List<Despacho>();
-            repositorio = new DespachoJsonRepository();
+            JsonSerializerSettings configuracionDespachos = new JsonSerializerSettings
+            {
+                Formatting = Formatting.Indented,
+                TypeNameHandling = TypeNameHandling.Auto
+            };
+
+            repositorio = new JsonRepository<Despacho>(
+                "datos/despachos.json",
+                configuracionDespachos
+            );
+
+            despachos = repositorio.LeerTodos();
+        }
+
+        private void Recargar()
+        {
             despachos = repositorio.LeerTodos();
         }
 
@@ -33,8 +48,10 @@ namespace Proyecto_Roticeria.controllers
 
             Delivery delivery = new Delivery(hora, costo, direccion);
 
-            despachos.Add(delivery);
-            repositorio.GuardarTodos(despachos);
+            //despachos.Add(delivery);
+            //repositorio.GuardarTodos(despachos);
+            repositorio.Agregar(delivery);
+            Recargar();
             return true;
         }
 
@@ -52,8 +69,10 @@ namespace Proyecto_Roticeria.controllers
 
             Retiro retiro = new Retiro(hora, costo, TipoDespacho);
 
-            despachos.Add(retiro);
-            repositorio.GuardarTodos(despachos);
+            //despachos.Add(retiro);
+            //repositorio.GuardarTodos(despachos);
+            repositorio.Agregar(retiro);
+            Recargar();
             return true;
         }
 
@@ -62,27 +81,29 @@ namespace Proyecto_Roticeria.controllers
             return despachos;
         }
 
-        public Despacho BuscarDespachoPorNumero(int numeroDespacho)
+        public Despacho BuscarDespachoPorId(int id)
         {
-            if (numeroDespacho <= 0 || numeroDespacho > despachos.Count)
+            if (id <= 0)
             {
                 return null;
             }
 
-            return despachos[numeroDespacho - 1];
+            return repositorio.BuscarPorId(id);
         }
 
-        public bool EliminarDespacho(int numeroDespacho)
+        public bool EliminarDespacho(int idDespacho)
         {
-            Despacho despacho = BuscarDespachoPorNumero(numeroDespacho);
+            Despacho despacho = BuscarDespachoPorId(idDespacho);
             
             if (despacho == null)
             {
                 return false;
             }
 
-            despachos.Remove(despacho);
-            repositorio.GuardarTodos(despachos);
+            //despachos.Remove(despacho);
+            //repositorio.GuardarTodos(despachos);
+            repositorio.Eliminar(despacho.Id);
+            Recargar();
             return true;
         }
 
@@ -116,7 +137,7 @@ namespace Proyecto_Roticeria.controllers
             return retiros;
         }
 
-        public bool AsignarDeliveryAPedido(Pedido pedido)
+       /*public bool AsignarDeliveryAPedido(Pedido pedido)
         {
             if (pedido == null)
             {
@@ -158,7 +179,7 @@ namespace Proyecto_Roticeria.controllers
 
             pedido.ActualizarDespacho("Pendiente");
             return true;
-        }
+        }*/
 
         //validaciones
         private bool ValidarDatosDespacho(TimeSpan hora, double costo)

@@ -15,7 +15,12 @@ namespace Proyecto_Roticeria.controllers
         public ProductoController()
         {
             //productos = new List<Producto>();
-            repositorio = new ProductoJsonRepository();
+            repositorio = new JsonRepository<Producto>("datos/productos.json");
+            productos = repositorio.LeerTodos();
+        }
+
+        private void Recargar()
+        {
             productos = repositorio.LeerTodos();
         }
 
@@ -38,8 +43,10 @@ namespace Proyecto_Roticeria.controllers
                 return false;
             }
 
-            productos.Add(producto);
-            repositorio.GuardarTodos(productos);
+            //productos.Add(producto);
+            //repositorio.GuardarTodos(productos);
+            repositorio.Agregar(producto);
+            Recargar();
             return true;
         }
 
@@ -85,8 +92,10 @@ namespace Proyecto_Roticeria.controllers
                 return false;
             }
 
-            productos.Remove(productoEncontrado);
-            repositorio.GuardarTodos(productos);
+            //productos.Remove(productoEncontrado);
+            //repositorio.GuardarTodos(productos);
+            repositorio.Eliminar(productoEncontrado.Id);
+            Recargar();
             return true;
         }
 
@@ -105,7 +114,9 @@ namespace Proyecto_Roticeria.controllers
             }
 
             producto.AplicarDescuento(porcentaje);
-            repositorio.GuardarTodos(productos);
+            //repositorio.GuardarTodos(productos);
+            repositorio.Actualizar(producto);
+            Recargar();
             return true;
         }
 
@@ -124,7 +135,9 @@ namespace Proyecto_Roticeria.controllers
             }
 
             producto.AumentarPrecio(porcentaje);
-            repositorio.GuardarTodos(productos);
+            //repositorio.GuardarTodos(productos);
+            repositorio.Actualizar(producto);
+            Recargar();
             return true;
         }
 

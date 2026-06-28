@@ -15,10 +15,15 @@ namespace Proyecto_Roticeria.controllers
         public PedidoController()
         {
             //pedidos = new List<Pedido>();
-            repositorio = new PedidoJsonRepository();
+            repositorio = new JsonRepository<Pedido>("datos/pedidos.json");
             pedidos = repositorio.LeerTodos();
         }
-            
+
+        private void Recargar()
+        {
+            pedidos = repositorio.LeerTodos();
+        }
+
         public bool CrearPedido(string cliente, string despacho)
         {
             if (!ValidarDatosPedido(cliente, despacho))
@@ -27,9 +32,11 @@ namespace Proyecto_Roticeria.controllers
             }
 
             Pedido pedido = new Pedido(cliente, despacho);
-            
-            pedidos.Add(pedido);
-            repositorio.GuardarTodos(pedidos);
+
+            //pedidos.Add(pedido);
+            //repositorio.GuardarTodos(pedidos);
+            repositorio.Agregar(pedido);
+            Recargar();
             return true;
         }
 
@@ -38,19 +45,19 @@ namespace Proyecto_Roticeria.controllers
             return pedidos;
         }
 
-        public Pedido BuscarPedidoPorNumero(int numeroPedido)
+        public Pedido BuscarPedidoPorId(int id)
         {
-            if (numeroPedido <= 0 || numeroPedido > pedidos.Count)
+            if (id <= 0)
             {
                 return null;
             }
 
-            return pedidos[numeroPedido - 1];
+            return repositorio.BuscarPorId(id);
         }
 
-        public bool AgregarProductoAPedido(int numeroPedido, Producto producto)
+        public bool AgregarProductoAPedido(int idPedido, Producto producto)
         {
-            Pedido pedido = BuscarPedidoPorNumero(numeroPedido);
+            Pedido pedido = BuscarPedidoPorId(idPedido);
 
             if (pedido == null)
             {
@@ -68,13 +75,15 @@ namespace Proyecto_Roticeria.controllers
             }
 
             pedido.AgregarProducto(producto);
-            repositorio.GuardarTodos(pedidos);
+            repositorio.Actualizar(pedido);
+            Recargar();
+            //repositorio.GuardarTodos(pedidos);
             return true;
         }
 
-        public bool EliminarProductoDelPedido(int numeroPedido, Producto producto)
+        public bool EliminarProductoDelPedido(int idPedido, Producto producto)
         {
-            Pedido pedido = BuscarPedidoPorNumero(numeroPedido);
+            Pedido pedido = BuscarPedidoPorId(idPedido);
 
             if (pedido == null)
             {
@@ -90,15 +99,17 @@ namespace Proyecto_Roticeria.controllers
             
             if (eliminado)
             {
-                repositorio.GuardarTodos(pedidos);
+                //repositorio.GuardarTodos(pedidos);
+                repositorio.Actualizar(pedido);
+                Recargar();
             }
 
             return eliminado;
         }
 
-        public double CalcularTotalPedido(int numeroPedido)
+        public double CalcularTotalPedido(int idPedido)
         {
-            Pedido pedido = BuscarPedidoPorNumero(numeroPedido);
+            Pedido pedido = BuscarPedidoPorId(idPedido);
 
             if (pedido == null)
             {
@@ -108,9 +119,9 @@ namespace Proyecto_Roticeria.controllers
             return pedido.CalcularTotal();
         }
 
-        public bool ActualizarDespachoPedido(int numeroPedido, string nuevoEstado)
+        public bool ActualizarDespachoPedido(int idPedido, string nuevoEstado)
         {
-            Pedido pedido = BuscarPedidoPorNumero(numeroPedido);
+            Pedido pedido = BuscarPedidoPorId(idPedido);
 
             if (pedido == null)
             {
@@ -123,13 +134,15 @@ namespace Proyecto_Roticeria.controllers
             }
 
             pedido.ActualizarDespacho(nuevoEstado);
-            repositorio.GuardarTodos(pedidos);
+            repositorio.Actualizar(pedido);
+            Recargar();
+            //repositorio.GuardarTodos(pedidos);
             return true;
         }
 
-        public bool PedidoEstaDespachado(int numeroPedido)
+        public bool PedidoEstaDespachado(int idPedido)
         {
-            Pedido pedido = BuscarPedidoPorNumero(numeroPedido);
+            Pedido pedido = BuscarPedidoPorId(idPedido);
 
             if (pedido == null)
             {
@@ -139,23 +152,25 @@ namespace Proyecto_Roticeria.controllers
             return pedido.EstaDespachado();
         }
 
-        public bool EliminarPedido(int numeroPedido)
+        public bool EliminarPedido(int idPedido)
         {
-            Pedido pedido = BuscarPedidoPorNumero(numeroPedido);
+            Pedido pedido = BuscarPedidoPorId(idPedido);
 
             if (pedido == null)
             {
                 return false;
             }
 
-            pedidos.Remove(pedido);
-            repositorio.GuardarTodos(pedidos);
+            //pedidos.Remove(pedido);
+            //repositorio.GuardarTodos(pedidos);
+            repositorio.Eliminar(pedido.Id);
+            Recargar();
             return true;
         }
 
-        public string ObtenerResumenPedido(int numeroPedido)
+        public string ObtenerResumenPedido(int idPedido)
         {
-            Pedido pedido = BuscarPedidoPorNumero(numeroPedido);
+            Pedido pedido = BuscarPedidoPorId(idPedido);
 
             if (pedido == null)
             {

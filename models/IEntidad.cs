@@ -4,9 +4,10 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Proyecto_Roticeria
+namespace Proyecto_Roticeria.models
 {
-    internal class Limpieza
+    public interface IEntidad
     {
+        int Id { get; set; }
     }
 }

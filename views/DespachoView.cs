@@ -148,9 +148,9 @@ namespace Proyecto_Roticeria.views
                 return;
             }
 
-            for (int i = 0; i < despachos.Count; i++)
+            foreach (Despacho despacho in despachos)
             {
-                MostrarDatosDespacho(despachos[i], i + 1);
+                MostrarDatosDespacho(despacho);
             }
 
             EstilosConsola.Pausar();
@@ -168,9 +168,9 @@ namespace Proyecto_Roticeria.views
                 return;
             }
 
-            for (int i = 0; i < deliveries.Count; i++)
+            foreach (Delivery delivery in deliveries)
             {
-                MostrarDatosDespacho(deliveries[i], i + 1);
+                MostrarDatosDespacho(delivery);
             }
 
             EstilosConsola.Pausar();
@@ -188,9 +188,9 @@ namespace Proyecto_Roticeria.views
                 return;
             }
 
-            for (int i = 0; i < retiros.Count; i++)
-            {
-                MostrarDatosDespacho(retiros[i], i + 1);
+            foreach(Retiro retiro in retiros)
+{
+                MostrarDatosDespacho(retiro);
             }
 
             EstilosConsola.Pausar();
@@ -200,9 +200,9 @@ namespace Proyecto_Roticeria.views
         {
             EstilosConsola.MostrarEncabezado("ASIGNAR DELIVERY A PEDIDO");
 
-            int numeroPedido = LeerEntero("Ingrese número de pedido: ");
+            int idPedido = LeerEntero("Ingrese ID del pedido: ");
 
-            Pedido pedido = pedidoController.BuscarPedidoPorNumero(numeroPedido);
+            Pedido pedido = pedidoController.BuscarPedidoPorId(idPedido);
 
             if (pedido == null)
             {
@@ -210,7 +210,7 @@ namespace Proyecto_Roticeria.views
                 return;
             }
 
-            bool asignado = despachoController.AsignarDeliveryAPedido(pedido);
+            bool asignado = pedidoController.ActualizarDespachoPedido(idPedido, "Delivery");
 
             if (asignado)
             {
@@ -226,9 +226,9 @@ namespace Proyecto_Roticeria.views
         {
             EstilosConsola.MostrarEncabezado("ASIGNAR RETIRO A PEDIDO");
 
-            int numeroPedido = LeerEntero("Ingrese número de pedido: ");
+            int idPedido = LeerEntero("Ingrese ID del pedido: ");
 
-            Pedido pedido = pedidoController.BuscarPedidoPorNumero(numeroPedido);
+            Pedido pedido = pedidoController.BuscarPedidoPorId(idPedido);
 
             if (pedido == null)
             {
@@ -236,7 +236,7 @@ namespace Proyecto_Roticeria.views
                 return;
             }
 
-            bool asignado = despachoController.AsignarRetiroAPedido(pedido);
+            bool asignado = pedidoController.ActualizarDespachoPedido(idPedido, "Retiro en local");
 
             if (asignado)
             {
@@ -252,9 +252,9 @@ namespace Proyecto_Roticeria.views
         {
             EstilosConsola.MostrarEncabezado("MARCAR PEDIDO COMO DESPACHADO");
 
-            int numeroPedido = LeerEntero("Ingrese número de pedido: ");
+            int idPedido = LeerEntero("Ingrese ID del pedido: ");
 
-            Pedido pedido = pedidoController.BuscarPedidoPorNumero(numeroPedido);
+            Pedido pedido = pedidoController.BuscarPedidoPorId(idPedido);
 
             if (pedido == null)
             {
@@ -262,7 +262,7 @@ namespace Proyecto_Roticeria.views
                 return;
             }
 
-            bool actualizado = despachoController.MarcarPedidoComoDespachado(pedido);
+            bool actualizado = pedidoController.ActualizarDespachoPedido(idPedido, "Despachado");
 
             if (actualizado)
             {
@@ -278,9 +278,9 @@ namespace Proyecto_Roticeria.views
         {
             EstilosConsola.MostrarEncabezado("ELIMINAR DESPACHO");
 
-            int numeroDespacho = LeerEntero("Ingrese número de despacho: ");
+            int idDespacho = LeerEntero("Ingrese ID del despacho: ");
 
-            bool eliminado = despachoController.EliminarDespacho(numeroDespacho);
+            bool eliminado = despachoController.EliminarDespacho(idDespacho);
 
             if (eliminado)
             {
@@ -292,10 +292,10 @@ namespace Proyecto_Roticeria.views
             }
         }
 
-        private void MostrarDatosDespacho(Despacho despacho, int numero)
+        private void MostrarDatosDespacho(Despacho despacho)
         {
             Console.WriteLine("------------------------------");
-            Console.WriteLine($"N° despacho: {numero}");
+            Console.WriteLine($"ID del despacho: {despacho.Id}");
             Console.WriteLine($"Hora: {despacho.Hora}");
             Console.WriteLine($"Costo: ${despacho.Costo}");
             Console.WriteLine(despacho.ObtenerDescripcion());
